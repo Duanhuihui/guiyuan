@@ -90,5 +90,5 @@ print(casts)
 assert casts[0] == ("taiyi", 1.0, False), casts
 assert casts[1][0] == "taiyi" and casts[1][2] and casts[1][1] < 1.0, casts
 assert casts[2][0] == "xuanshui", casts
-assert any(not d.alive or d.hp < d.max_hp for d in game.dummies), "没有造成伤害"
+assert game.boss.hp < game.boss.max_hp or game.boss.shield < game.boss.cfg.shield, "没有造成伤害"
 print("headless ok")
