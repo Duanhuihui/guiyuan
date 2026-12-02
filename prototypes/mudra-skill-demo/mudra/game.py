@@ -680,7 +680,7 @@ class Game:
             return
         spec, ratio = b.spec, b.telegraph_ratio
         pulse = 0.55 + 0.45 * math.sin(self.time * 22)
-        red = tuple(int(c * (0.35 + 0.65 * ratio) * pulse + 20) for c in (255, 60, 50))
+        red = tuple(min(255, max(0, int(c * (0.35 + 0.65 * ratio) * pulse + 20))) for c in (255, 60, 50))
         if spec.kind == "heavy":
             cx, w = b.xs[0], spec.width
             lay = pygame.Surface((int(w), 54), pygame.SRCALPHA)
